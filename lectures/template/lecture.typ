@@ -36,6 +36,8 @@
   // Лабораторная работа печатается тем же шаблоном: номер у неё свой, а на
   // титуле и в колонтитуле стоит «Лабораторная работа N» (реестр в course.typ).
   lab-id: none,
+  // Практические работы передают номер и название напрямую.
+  practical: false,
   // Точечные переопределения — обычно не нужны.
   number: none,
   title: none,
@@ -70,8 +72,10 @@
     (n: number, id: "-", title: title, date: date)
   }
   // Чем документ является: от этого зависит только надпись на титуле и в
-  // колонтитуле — «Лекция N», «Приложение» или «Лабораторная работа N».
-  let kind = if lab-id != none { "lab" } else if appendix-id != none {
+  // колонтитуле: вид документа и его номер.
+  let kind = if practical { "practical" } else if lab-id != none {
+    "lab"
+  } else if appendix-id != none {
     "appendix"
   } else {
     "lecture"
@@ -87,7 +91,9 @@
     version: if version != none { version } else { _course.version },
     city: _course.city,
   )
-  let bibf = if bibliography-file != none { bibliography-file } else { _course.bib }
+  let bibf = if bibliography-file != none { bibliography-file } else if not practical {
+    _course.bib
+  }
   let bibs = if bib-style != none { bib-style } else { _course.bib-style }
   let g = if glossary != none { glossary } else { _course.with-glossary }
   let q = if questions != none { questions } else { _course.with-questions }
@@ -192,6 +198,8 @@
           [#L.appendix.~#ttl]
         } else if kind == "lab" {
           [#L.lab-short~#n.~#ttl]
+        } else if kind == "practical" {
+          [#L.practical-short~#n]
         } else {
           [#L.lecture~#n.~#ttl]
         },

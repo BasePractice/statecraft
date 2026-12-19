@@ -35,6 +35,7 @@
 | Путь | Что это |
 |---|---|
 | [`lectures/`](lectures/) | лекции, приложения и лабораторные на typst; реестр — `course.typ` |
+| [`lectures/practical-works/`](lectures/practical-works/) | 10 практических работ в Typst, сборка отдельных PDF |
 | [`practices/`](practices/) | практикум: единый CMake-проект, ISO C90, тесты на Catch2 |
 | [`docs/`](docs/) | отчёты и справочные документы курса |
 

@@ -24,13 +24,15 @@
   #line(length: 62%, stroke: 0.7pt + palette.rule)
   #v(6mm)
   // Что за документ: у приложения номера в расписании нет, у лабораторной
-  // работы номер свой. Вид приходит полем `kind`.
+  // и практической работ номер свой. Вид приходит полем `kind`.
   #text(size: sizes.subtitle, fill: palette.muted)[#{
     let kind = meta.at("kind", default: if meta.n == none { "appendix" } else { "lecture" })
     if kind == "appendix" {
       L.appendix
     } else if kind == "lab" {
       [#L.lab~#meta.n]
+    } else if kind == "practical" {
+      [#L.practical~#meta.n]
     } else {
       [#L.lecture~#meta.n]
     }
@@ -42,8 +44,10 @@
   #set text(size: 10.5pt)
   #for a in course.authors [#a \ ]
   #v(2mm)
-  #text(fill: palette.muted)[#ru-date(meta.date)]
-  #linebreak()
+  #if meta.date != none {
+    text(fill: palette.muted)[#ru-date(meta.date)]
+    linebreak()
+  }
   #text(fill: palette.muted, size: 9pt)[#L.version #course.version]
   #if course.city != "" {
     v(6mm)
