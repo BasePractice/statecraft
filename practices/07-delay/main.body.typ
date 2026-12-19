@@ -1,3 +1,4 @@
+#import "/practices/simintech-blocks.typ": block-types, object-map, in-practice
 #import "schemes.typ": delay-model, delay-dll
 #import "graphs.typ": delay-traces
 
@@ -35,7 +36,14 @@ cmake --build build --target 02-fsm-delay-delay
 
 Опишем для начала модель автомата, следующего вида. Все компоненты модели ранее вам известны.
 
-#delay-model
+#block(breakable: false)[
+  #delay-model
+  #block-types[Блоки SimInTech]
+  #object-map(
+    ([`input:0`, `out:0`], [Входной и выходной контакты. См. #in-practice("04-valve-dll", "code-contacts")[работа № 4, «Контакты кодогенератора»].]),
+    ([PL с портами `a` и `b`], [«Язык программирования». См. #in-practice("05-tank", "tank-model-blocks")[работа № 5, «Блоки модели цистерны»]. Здесь блок реализует автомат задержки.]),
+  )
+]
 
 Установим следующие свойства для блока кода
 
@@ -95,7 +103,15 @@ output = delay_engine(&engine, symbol);
 
 Соберите основную модель, которая загружает DLL с автоматом.
 
-#delay-dll
+#block(breakable: false)[
+  #delay-dll
+  #block-types[Блоки SimInTech]
+  #object-map(
+    ([0], [Кнопка, подаёт исходный сигнал. См. #in-practice("02-valve", "valve-components")[работа № 2, «Блоки субмодели клапана»].]),
+    ([DLL], [См. #in-practice("04-valve-dll", "external-dll")[работа № 4, «Блок внешней DLL»].]),
+    ([«График»], [См. #in-practice("02-valve", "valve-logic")[работа № 2, «Блоки управления клапаном»].]),
+  )
+]
 
 Данная модель также не должна вызывать вопросов по составу и настройки. В качестве DLL мы будем использовать ранее сгенерированную DelayAutomate.dll
 
