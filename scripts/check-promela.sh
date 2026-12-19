@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # scripts/check-promela.sh [--verify] [файл ...]
 #
-# Проверка моделей Promela из practices/09-promela и модели сварочной линии,
+# Проверка моделей Promela из c_sources/09-promela и модели сварочной линии,
 # порождаемой практикой 20-welding-line.
 #
 #   без аргументов   разобрать все модели: spin -a должен построить
@@ -18,12 +18,12 @@
 #
 #   macOS:          brew install spin
 #   Debian/Ubuntu:  apt install spin
-#   Windows:        сборка лежит в practices/resources/spin/windows/
+#   Windows:        сборка лежит в c_sources/resources/spin/windows/
 
 set -uo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-MODELS_DIR="$ROOT/practices/09-promela"
+MODELS_DIR="$ROOT/c_sources/09-promela"
 VERIFY=0
 FILES=()
 

@@ -270,8 +270,8 @@ jobs:
       # задание действительно собрало графику, а не прошло вхолостую.
       - name: Цели собраны, а не пропущены
         run: |
-          test -x build/practices/21-additional/loader-gui/21-additional-gui
-          test -x build/practices/21-additional/loader/21-additional-run
+          test -x build/c_sources/21-additional/loader-gui/21-additional-gui
+          test -x build/c_sources/21-additional/loader/21-additional-run
 
       # С taktc собираются и проверяются практики 12-takt и 21-additional,
       # которых в основном задании нет.
@@ -284,7 +284,7 @@ jobs:
       # когда графический контекст всё же создан.
       - name: Без дисплея — сообщение, а не падение
         run: |
-          cd build/practices/21-additional/loader-gui
+          cd build/c_sources/21-additional/loader-gui
           set +e
           ./21-additional-gui --frames 2 --shot shot.png > out.txt 2> err.txt
           code=$?

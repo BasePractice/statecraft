@@ -5,7 +5,7 @@
   трём местам: режим сборки задавал `cmake/StatecraftStrictC.cmake`,
   форматирование --- `.clang-format` и `scripts/check-style.sh`, а словесные
   правила (именование, объявление переменных, `switch`, комментарии) жили в
-  `practices/README.md` и в § 1 лекции 1. Здесь они сведены вместе и
+  `c_sources/README.md` и в § 1 лекции 1. Здесь они сведены вместе и
   дополнены тем, что дали проверки самого кода курса: сплошной разбор
   16.08.2026, документирование практикума и прогон анализатора по
   MISRA C:2012 (`docs/misra-report.md`).
@@ -196,7 +196,7 @@
 
 #listing(
   ```bash
-  ./scripts/check-style.sh          # проверить весь practices/
+  ./scripts/check-style.sh          # проверить весь c_sources/
   ./scripts/check-style.sh --fix    # переформатировать и нормализовать
   ./scripts/check-style.sh path/to/file.c   # только указанные файлы
   ```,

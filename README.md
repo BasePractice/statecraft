@@ -35,8 +35,8 @@
 | Путь | Что это |
 |---|---|
 | [`lectures/`](lectures/) | лекции, приложения и лабораторные на typst; реестр — `course.typ` |
-| [`lectures/practical-works/`](lectures/practical-works/) | 10 практических работ в Typst, сборка отдельных PDF |
-| [`practices/`](practices/) | практикум: единый CMake-проект, ISO C90, тесты на Catch2 |
+| [`practices/`](practices/) | 10 практических работ в Typst, сборка отдельных PDF |
+| [`c_sources/`](c_sources/) | практикум: единый CMake-проект, ISO C90, тесты на Catch2 |
 | [`docs/`](docs/) | отчёты и справочные документы курса |
 
 ## Презентации
@@ -56,7 +56,15 @@ PDF под читаемыми именами в `out/`. Отдельные це�
 одним документом, `make pack` — комплект для раздачи, `make one L=03-synthesis`
 — одна лекция. Полный список — `make help`.
 
-Практикум:
+Практические работы:
+
+```bash
+STRICT_FONTS=1 ./practices/build.sh
+```
+
+PDF появятся в `practices/out/`.
+
+Исходники примеров:
 
 ```bash
 cmake -S . -B build && cmake --build build -j

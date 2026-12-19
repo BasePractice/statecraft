@@ -5,7 +5,7 @@
 //     #show: lecture.with(id: "02-fsm")
 // Всё остальное — номер, название, дата, автор, институт — берётся из course.typ.
 
-#import "/course.typ": course as _course, lecture-meta, appendix-meta, lab-meta
+#import "../course.typ": course as _course, lecture-meta, appendix-meta, lab-meta
 #import "theme.typ": fonts, palette, sizes, page-setup, par-setup, body-weight, heading-number-gap, heading-gaps, service-heading-align, hyphenation-cost, justify-in-tables
 #import "i18n.typ" as i18n
 #import "i18n.typ": L, ru-date
@@ -15,10 +15,10 @@
 #import "figures.typ": figure-rules, img, karnaugh-map, karnaugh-map3, subfigures
 #import "frontmatter.typ": title-page, front-outlines
 #import "appendix.typ": appendix
-#import "/shared/glossary.typ": glossary-section
-#import "/shared/questions.typ": questions-section
-#import "/shared/tasks.typ": tasks-section
-#import "/shared/notation.typ" as N
+#import "../shared/glossary.typ": glossary-section
+#import "../shared/questions.typ": questions-section
+#import "../shared/tasks.typ": tasks-section
+#import "../shared/notation.typ" as N
 
 // Ре-экспорт, чтобы в лекции был ровно один импорт.
 #let nota = N

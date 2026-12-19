@@ -32,7 +32,7 @@ if (STATECRAFT_BUILD_TESTS)
 endif ()
 
 if (STATECRAFT_BUILD_PRACTICE)
-    add_subdirectory(practices)
+    add_subdirectory(c_sources)
 endif ()
 
 if (STATECRAFT_BUILD_LECTURES)

@@ -4,7 +4,7 @@
 // несогласованную терминологию и нотацию. Термин добавляется сюда один раз,
 // в лекциях печатается через glossary-section("<id>").
 
-#import "/template/i18n.typ": L
+#import "../template/i18n.typ": L
 #import "notation.typ" as N
 
 #let terms = (

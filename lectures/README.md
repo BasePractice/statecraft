@@ -48,7 +48,7 @@ make one L=03-synthesis  # одну лекцию
 make book                # только сводный том (все лекции и приложения одним PDF)
 make watch L=03-synthesis# пересборка при изменении
 make draft               # с водяным знаком «ЧЕРНОВИК»
-make sync                # подтянуть листинги из practices/
+make sync                # подтянуть листинги из c_sources/
 make sync-check          # проверить, что листинги не разошлись (стоит в CI)
 make highlight           # проверить подсветку листингов в собранных PDF
 make check               # проверить окружение

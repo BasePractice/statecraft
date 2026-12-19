@@ -43,7 +43,7 @@ ncpu() {
 
 # Заполняет глобальный массив TYPST_ARGS общими аргументами typst.
 typst_args() {
-  TYPST_ARGS=( --root "$ROOT" )
+  TYPST_ARGS=( --root "${1:-$ROOT}" )
   if [ -d "$FONT_DIR" ]; then
     TYPST_ARGS+=( --font-path "$FONT_DIR" )
     if [ "$STRICT_FONTS" = "1" ]; then

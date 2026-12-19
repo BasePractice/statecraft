@@ -2,10 +2,10 @@
 # scripts/check-style.sh [--fix] [--require-clang-format] [путь ...]
 #
 # Проверка оформления кода практикума по .clang-format и правилам курса
-# (см. practices/README.md, раздел «Требования к коду»).
+# (см. c_sources/README.md, раздел «Требования к коду»).
 # Запускается вручную, целью CMake style-check и в CI.
 #
-#   без аргументов          проверить весь код в practices/
+#   без аргументов          проверить весь код в c_sources/
 #   --fix                   переформатировать (clang-format) и нормализовать
 #   --require-clang-format  падать, если подходящей версии clang-format нет
 #   путь ...                проверить только указанные файлы или каталоги
@@ -46,7 +46,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-[ "${#PATHS[@]}" -eq 0 ] && PATHS=( "$ROOT/practices" )
+[ "${#PATHS[@]}" -eq 0 ] && PATHS=( "$ROOT/c_sources" )
 
 if command -v tput >/dev/null 2>&1 && [ -t 1 ]; then
   C_RED="$(tput setaf 1)"; C_GRN="$(tput setaf 2)"; C_YEL="$(tput setaf 3)"; C_OFF="$(tput sgr0)"

@@ -7,7 +7,7 @@
 # Скрипт всегда завершается успешно, если анализ прошёл; список находок он
 # печатает, а решение по каждой — в docs/misra-report.md.
 #
-#   без аргументов   проверить весь код в practices/
+#   без аргументов   проверить весь код в c_sources/
 #   --strict         считать отсутствие cppcheck ошибкой (так стоит в CI)
 #   --raw ФАЙЛ       сохранить полный вывод анализатора
 #   путь ...         проверить только указанные файлы или каталоги
@@ -34,7 +34,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-[ "${#PATHS[@]}" -eq 0 ] && PATHS=( "$ROOT/practices" )
+[ "${#PATHS[@]}" -eq 0 ] && PATHS=( "$ROOT/c_sources" )
 
 if command -v tput >/dev/null 2>&1 && [ -t 1 ]; then
   C_RED="$(tput setaf 1)"; C_GRN="$(tput setaf 2)"; C_YEL="$(tput setaf 3)"; C_OFF="$(tput sgr0)"
@@ -97,10 +97,10 @@ fi
 
 # Каталоги практик добавляются в пути поиска заголовков: каждая практика
 # включает свои заголовки по имени, без пути.
-INCLUDES=( -I "$ROOT/practices/common" -I "$ROOT/practices/common/network" )
+INCLUDES=( -I "$ROOT/c_sources/common" -I "$ROOT/c_sources/common/network" )
 while IFS= read -r dir; do
   INCLUDES+=( -I "$dir" )
-done < <(find "$ROOT/practices" -mindepth 1 -maxdepth 2 -type d \
+done < <(find "$ROOT/c_sources" -mindepth 1 -maxdepth 2 -type d \
            -not -path '*/catch2*' -not -path '*/resources*' -not -path '*/generated*' | sort)
 
 OUT="$TMP/misra.txt"

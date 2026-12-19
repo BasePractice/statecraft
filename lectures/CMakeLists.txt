@@ -11,7 +11,7 @@
 #   lectures            все PDF плюс копии под читаемыми именами (входит в ALL)
 #   lecture-<id>        одна лекция
 #   lectures-check      проверка окружения (make check)
-#   lectures-sync-check листинги лекций не разошлись с practices/
+#   lectures-sync-check листинги лекций не разошлись с c_sources/
 #   lectures-clean      удалить собранные PDF
 #
 # PDF складываются в ${CMAKE_BINARY_DIR}/lectures/, каталог lectures/out/
@@ -103,7 +103,7 @@ add_custom_target(lectures-check
 add_custom_target(lectures-sync-check
         COMMAND "${MAKE_BIN}" --no-print-directory sync-check
         WORKING_DIRECTORY "${LECTURES_ROOT}"
-        COMMENT "make sync-check: листинги лекций против practices/"
+        COMMENT "make sync-check: листинги лекций против c_sources/"
         VERBATIM)
 
 add_custom_target(lectures-clean

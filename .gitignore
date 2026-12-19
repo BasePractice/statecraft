@@ -3,6 +3,7 @@ yes.txt
 # сборка
 build/
 build-*/
+/practices/out/
 cmake-build-*/
 CMakeCache.txt
 CMakeFiles/

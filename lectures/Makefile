@@ -6,8 +6,8 @@
 #   make check      проверить окружение
 #   make fix        проверить и доустановить недостающее (шрифты, пакеты)
 #   make fonts      скачать шрифты в fonts/
-#   make sync       подтянуть листинги лекций из practices/
-#   make sync-check проверить, что листинги не разошлись с practices/
+#   make sync       подтянуть листинги лекций из c_sources/
+#   make sync-check проверить, что листинги не разошлись с c_sources/
 #   make highlight  проверить подсветку листингов в собранных PDF
 #   make version    напечатать версию курса из course.typ (она же версия релиза)
 #   make pack       комплект для раздачи: PDF под читаемыми именами в zip

@@ -1,4 +1,4 @@
 CompileFlags:
   Add:
-    -I/Volumes/HOME/GitHub/statecraft/practices/common
+    -I/Volumes/HOME/GitHub/statecraft/c_sources/common
     -I.

@@ -21,8 +21,8 @@
 // который есть только в голове преподавателя, проверяет не курс, а
 // посещаемость.
 
-#import "/template/i18n.typ": L
-#import "/template/theme.typ": palette
+#import "../template/i18n.typ": L
+#import "../template/theme.typ": palette
 
 #let bank = (
   "01-intro": (

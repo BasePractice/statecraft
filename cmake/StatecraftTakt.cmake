@@ -1,8 +1,8 @@
 # cmake/StatecraftTakt.cmake
 #
 # Проверка того, что найденный компилятор Takt порождает C в той форме, на
-# которую написаны драйверы курса (practices/12-takt/main.c,
-# practices/21-additional/loader/loader_runner.c).
+# которую написаны драйверы курса (c_sources/12-takt/main.c,
+# c_sources/21-additional/loader/loader_runner.c).
 #
 #   statecraft_takt_usable(<taktc> <результат>)
 #
@@ -20,7 +20,7 @@
 # если она перестанет компилироваться, это тоже повод не собирать практики.
 
 set(STATECRAFT_TAKT_PROBE_MODEL
-    "${CMAKE_CURRENT_LIST_DIR}/../practices/12-takt/model/watchdog.takt")
+    "${CMAKE_CURRENT_LIST_DIR}/../c_sources/12-takt/model/watchdog.takt")
 
 function(statecraft_takt_usable taktc result)
     set(probe_dir "${CMAKE_BINARY_DIR}/takt-probe")
@@ -32,7 +32,7 @@ function(statecraft_takt_usable taktc result)
         OUTPUT_QUIET ERROR_VARIABLE errors)
     if (NOT code EQUAL 0 OR NOT EXISTS "${probe_dir}/watchdog.h")
         message(WARNING "statecraft: ${taktc} не компилирует модель "
-                "practices/12-takt/model/watchdog.takt — примеры Takt пропущены.\n${errors}")
+                "c_sources/12-takt/model/watchdog.takt — примеры Takt пропущены.\n${errors}")
         set(${result} FALSE PARENT_SCOPE)
         return()
     endif ()
