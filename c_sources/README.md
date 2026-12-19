@@ -66,9 +66,6 @@ pacman -S mingw-w64-x86_64-graphviz     # MSYS2; на macOS: brew install graphv
 ./pan -D > pan.dot && dot -Tpng pan.dot > pan.png
 ```
 
-Работа с репозиторием и порядок сдачи — приложение курса «Система управления
-версиями Git» (`lectures/src/a1-version-control`).
-
 ## Требования к коду
 
 Полный текст требований — приложение курса «Требования к коду курса»
