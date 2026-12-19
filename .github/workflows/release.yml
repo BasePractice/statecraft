@@ -56,7 +56,7 @@ jobs:
             echo "Курс «Автоматное программирование систем управления», версия $VERSION."
             echo
             echo "В архиве \`statecraft-lectures-$VERSION.zip\` — PDF лекций,"
-            echo "приложений и лабораторных работ под читаемыми именами."
+            echo "приложений и практических работ."
             echo
             echo "## Лекции"
             echo
@@ -72,12 +72,9 @@ jobs:
                   printf -- '- %s\n' "$title"
                 done
             echo
-            echo "## Лабораторные работы"
+            echo "## Практические работы"
             echo
-            ( cd lectures && ./scripts/course.sh --labs ) \
-              | while IFS="$(printf '\t')" read -r n title; do
-                  printf -- '%d. %s\n' "$n" "$title"
-                done
+            echo "Отдельные PDF лежат в разделе «Практические работы АПСУ $VERSION»."
           } > release-notes.md
           cat release-notes.md
 

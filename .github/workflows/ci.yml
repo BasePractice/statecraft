@@ -90,7 +90,7 @@ jobs:
         run: ./scripts/check-promela.sh --verify
 
   lectures:
-    name: Лекции (typst)
+    name: Лекции и практические работы (Typst)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -109,10 +109,13 @@ jobs:
       - name: Листинги совпадают с практикумом
         run: cd lectures && make sync-check
 
-      - name: Собрать PDF
+      - name: Собрать PDF лекций
         run: >
           cmake -S . -B build -DSTATECRAFT_BUILD_PRACTICE=OFF &&
           cmake --build build -j 4
+
+      - name: Собрать PDF практических работ
+        run: STRICT_FONTS=1 OUT_DIR="$GITHUB_WORKSPACE/build/practices" ./practices/build.sh
 
       - name: Незакрытые блоки #todo
         run: |
@@ -125,6 +128,13 @@ jobs:
         with:
           name: lectures-pdf
           path: build/lectures/*.pdf
+          if-no-files-found: error
+
+      - name: Выложить PDF практических работ
+        uses: actions/upload-artifact@v7
+        with:
+          name: practices-pdf
+          path: build/practices/*.pdf
           if-no-files-found: error
 
   misra:

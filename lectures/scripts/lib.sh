@@ -37,7 +37,7 @@ die()  { printf '%s FAIL %s%s\n' "$C_RED" "$C_OFF" "$*" >&2; exit 1; }
 
 ncpu() {
   if command -v nproc >/dev/null 2>&1; then nproc
-  elif command -v sysctl >/dev/null 2>&1; then sysctl -n hw.ncpu
+  elif command -v sysctl >/dev/null 2>&1; then sysctl -n hw.ncpu 2>/dev/null || echo 4
   else echo 4; fi
 }
 
@@ -73,17 +73,6 @@ list_appendices() {
   "$TYPST_BIN" eval "${TYPST_ARGS[@]}" --format json '{
     import "/course.typ": appendices
     appendices.map(a => a.id + "\t" + a.title).join("\n")
-  }' | python3 -c 'import json,sys; sys.stdout.write(json.load(sys.stdin) + "\n")'
-}
-
-# Реестр лабораторных работ из course.typ. Работа — не лекция и не приложение:
-# у неё есть номер и лекция, к которой она относится.
-# Печатает строки вида "id<TAB>номер<TAB>название".
-list_labs() {
-  typst_args
-  "$TYPST_BIN" eval "${TYPST_ARGS[@]}" --format json '{
-    import "/course.typ": labs
-    labs.map(l => l.id + "\t" + str(l.n) + "\t" + l.title).join("\n")
   }' | python3 -c 'import json,sys; sys.stdout.write(json.load(sys.stdin) + "\n")'
 }
 

@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 # lectures/scripts/pack.sh
 #
-# Комплект курса для раздачи: PDF всех лекций под читаемыми именами, сложенные
-# в один архив `statecraft-lectures-<версия>.zip`. Тем же комплектом
-# публикуется релиз (ТД-3), поэтому собирается он одним кодом и вручную, и в
-# GitHub Actions.
+# Комплект курса для раздачи: лекции и практические работы в архиве
+# `statecraft-lectures-<версия>.zip`. Скрипт используется и вручную, и в
+# GitHub Actions при подготовке релиза.
 #
 # Каталог результата задаётся переменной OUT_DIR (в Makefile — OUT=<каталог>).
 
@@ -39,6 +38,10 @@ for pdf in "$BUILD_DIR"/*.pdf; do
 done
 [ "$count" -gt 0 ] || die "в $BUILD_DIR нет PDF под читаемыми именами"
 
+PRACTICES_ROOT="$ROOT/../practices"
+PRACTICES_DIST="$DIST_ROOT/Практические работы АПСУ $VERSION"
+OUT_DIR="$PRACTICES_DIST" "$PRACTICES_ROOT/build.sh" || die "практические работы не собрались, комплект не готовим"
+
 ARCHIVE="$OUT_DIR/statecraft-lectures-$VERSION.zip"
 rm -f "$ARCHIVE"
 
@@ -59,6 +62,10 @@ with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
         for name in sorted(names):
             full = os.path.join(dirpath, name)
             zf.write(full, os.path.relpath(full, root))
+with zipfile.ZipFile(archive) as zf:
+    bad_entry = zf.testzip()
+    if bad_entry is not None:
+        sys.exit(f"Ошибка проверки ZIP: {bad_entry}")
 PY
-
-ok "комплект: ${ARCHIVE#"$ROOT/"} ($count PDF, версия $VERSION)"
+practice_count=$(find "$PRACTICES_DIST" -maxdepth 1 -name '*.pdf' -type f | wc -l | tr -d ' ')
+ok "комплект: ${ARCHIVE#"$ROOT/"} ($((count + practice_count)) PDF, версия $VERSION)"

@@ -23,14 +23,11 @@
   #v(5mm)
   #line(length: 62%, stroke: 0.7pt + palette.rule)
   #v(6mm)
-  // Что за документ: у приложения номера в расписании нет, у лабораторной
-  // и практической работ номер свой. Вид приходит полем `kind`.
+  // Вид документа приходит полем `kind`.
   #text(size: sizes.subtitle, fill: palette.muted)[#{
     let kind = meta.at("kind", default: if meta.n == none { "appendix" } else { "lecture" })
     if kind == "appendix" {
       L.appendix
-    } else if kind == "lab" {
-      [#L.lab~#meta.n]
     } else if kind == "practical" {
       [#L.practical~#meta.n]
     } else {
