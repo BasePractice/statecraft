@@ -1,4 +1,5 @@
-#import "/template/theme.typ": fonts, palette
+#import "/template/theme.typ": palette
+#import "/practical-works/vector-figures.typ": vector-figure
 
 // Сечения из задания. Горизонтальная координата условная.
 #let levels = ((0, 2, 3), (2, 1, 4), (4, 1, 4), (5, 2, 3), (6, 2, 3))
@@ -8,9 +9,8 @@
   line(start: point(from), end: point(to), stroke: stroke),
 )
 
-#figure(
+#vector-figure(
   block(width: 83mm, height: 70mm)[
-    #set text(font: fonts.diagram)
     #segment((0, 0), (0, 6.4))
     #for (h, x-left, x-right) in levels {
       segment((x-left, h), (x-right, h), stroke: 0.55pt + palette.rule)
@@ -24,8 +24,7 @@
     }
     #segment((3.5, 1), (5, 1), stroke: 1pt + palette.accent)
     #place(top + left, dx: 66mm, dy: 52mm, [слив])
-    #place(top + left, dx: 5mm, dy: 3mm, [$h$, м])
+    #place(top + left, dx: 5mm, dy: 3mm, [h, м])
   ],
-  kind: image,
-  caption: [Профиль цистерны из условия, границы четырёх секций и сливное отверстие],
+  [Профиль цистерны из условия, границы четырех секций и сливное отверстие],
 )
