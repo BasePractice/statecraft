@@ -1,27 +1,32 @@
 #import "/template/theme.typ": fonts, palette
 
+#set text(font: fonts.diagram)
+
+#let notation(letter, index) = [#letter#sub(index)]
+
 #let current = (
-  symbol: $I_"св"$, description: "сварочный ток", color: "красный",
+  symbol: notation("I", "св"), description: "сварочный ток", color: "красный",
   stroke: (paint: rgb("#b3262d"), thickness: 1.2pt),
 )
 #let arc = (
-  symbol: $U_"д"$, description: "напряжение дуги", color: "синий",
+  symbol: notation("U", "д"), description: "напряжение дуги", color: "синий",
   stroke: (paint: rgb("#1856a1"), thickness: 1.15pt, dash: "dashed"),
 )
 #let travel = (
-  symbol: $V_"св"$, description: "скорость сварки", color: "фиолетовый",
+  symbol: notation("V", "св"), description: "скорость сварки", color: "фиолетовый",
   stroke: (paint: rgb("#78439c"), thickness: 1.2pt),
 )
 #let gas = (
-  symbol: $Q_"г"$, description: "расход защитного газа", color: "зелёный",
+  // В osifont глиф «ё» отображается чёрным прямоугольником.
+  symbol: notation("Q", "г"), description: "расход защитного газа", color: "зеленый",
   stroke: (paint: rgb("#19724b"), thickness: 1.2pt),
 )
 #let wire = (
-  symbol: $V_"пп"$, description: "скорость подачи проволоки", color: "охристый",
+  symbol: notation("V", "пп"), description: "скорость подачи проволоки", color: "охристый",
   stroke: (paint: rgb("#9a5a0e"), thickness: 1.2pt),
 )
 #let oscillator = (
-  symbol: $U_"осц"$, description: "напряжение осциллятора", color: "бирюзовый",
+  symbol: notation("U", "осц"), description: "напряжение осциллятора", color: "бирюзовый",
   stroke: (paint: rgb("#007c80"), thickness: 1.2pt),
 )
 
@@ -48,7 +53,7 @@
         text(size: 10pt, fill: signal.stroke.paint, signal.symbol),
       )
     }
-    #place(top + left, dx: 108mm, dy: 49mm, text(font: fonts.diagram)[$t$])
+    #place(top + left, dx: 108mm, dy: 49mm, [t])
   ]
 ])
 
