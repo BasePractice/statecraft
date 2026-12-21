@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лифт — просмотр трасс</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#f4f6fa;color:#172438;max-width:900px;margin:24px auto;padding:0 16px}
+main{display:grid;grid-template-columns:minmax(220px,1fr) 1.2fr;gap:20px;background:white;padding:18px;border-radius:12px}
+button,select{font:inherit;padding:7px 12px}input{width:100%}svg{width:100%;max-height:520px}
+pre{white-space:pre-wrap}small{color:#53647b}@media(max-width:600px){main{grid-template-columns:1fr}}
+</style>
+<h1>Лифт — просмотр трасс</h1>
+<p>Записи пяти проверочных сценариев модели на Си. Интерактивная сцена SimInTech находится в проекте scene.prt.</p>
+<p><select id="scenario">
+<option value="1">Поездка вверх</option><option value="2">Вызов сверху</option>
+<option value="3">Пятый ждёт</option><option value="4">Повторное открытие</option>
+<option value="5">Истечение ожидания</option></select>
+<button id="play">Пуск</button><button id="reset">Сначала</button></p>
+<main>
+<svg viewBox="0 0 250 460" role="img" aria-label="Шахта лифта">
+<rect x="65" y="20" width="125" height="420" fill="#e3eaf4" stroke="#52657d" stroke-width="2"/>
+<g id="floors"></g>
+<g id="cab" transform="translate(0 0)">
+<rect x="78" y="0" width="98" height="64" rx="3" fill="#4276b9" stroke="#173e70"/>
+<rect x="90" y="8" width="74" height="51" fill="#d9ecff"/>
+<rect id="left" x="90" y="8" width="37" height="51" fill="#879cb5"/>
+<rect id="right" x="127" y="8" width="37" height="51" fill="#879cb5"/>
+</g></svg>
+<section><h2 id="clock"></h2><input id="seek" type="range" min="0" value="0">
+<pre id="status"></pre><small>Трассы сохранены с шагом 0,2 с. Воспроизведение показывает первые 150 с каждого сценария.</small></section>
+</main>
+<script src="traces.js"></script>
+<script>
+const el=id=>document.getElementById(id), ns="http://www.w3.org/2000/svg";
+const phases=["Ожидание","Подготовка","Движение","Торможение","Открывание","Обмен","Закрывание"];
+for(let i=0;i<5;i++){
+ const y=380-i*88, g=document.createElementNS(ns,"g");
+ g.innerHTML='<path d="M65 '+(y+64)+' H190" stroke="#8b9bb0"/><text x="15" y="'+(y+35)+'" font-size="17">'+i+'</text><circle id="k'+i+'" cx="211" cy="'+(y+30)+'" r="7" fill="#9aa9bb"/>';
+ el("floors").appendChild(g);
+}
+let timer=null, index=0;
+function render(){
+ const rows=traces[el("scenario").value], r=rows[index];
+ el("seek").max=rows.length-1;el("seek").value=index;
+ el("cab").setAttribute("transform","translate(0 "+(380-r[2]*88/1000)+")");
+ const shift=37*r[3]/100;
+ el("left").setAttribute("x",90-shift);el("right").setAttribute("x",127+shift);
+ for(let i=0;i<5;i++)el("k"+i).setAttribute("fill",r[6+i]?"#1c9855":"#9aa9bb");
+ el("clock").textContent=(r[0]/10).toFixed(1)+" с";
+ el("status").textContent="Фаза       "+phases[r[1]]+"\nД1         "+r[2]+"\nД2         "+r[3]+"\nМ1         "+r[4]+"\nМ2         "+r[5]+"\nКД0 / КД1  "+r[11]+" / "+r[12]+"\n\nОжидают    "+r[13]+"\nВ кабине   "+r[14]+"\nДоставлены "+r[15]+"\nУшли пешком "+r[16];
+}
+function stop(){clearInterval(timer);timer=null;el("play").textContent="Пуск"}
+el("play").onclick=()=>{if(timer){stop();return}if(index>=traces[el("scenario").value].length-1)index=0;el("play").textContent="Пауза";timer=setInterval(()=>{if(index>=traces[el("scenario").value].length-1){stop();return}index++;render()},200)};
+el("reset").onclick=()=>{stop();index=0;render()};
+el("scenario").onchange=()=>{stop();index=0;render()};
+el("seek").oninput=()=>{index=Number(el("seek").value);render()};
+render();
+</script>
+</html>

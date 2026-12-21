@@ -1,0 +1,25 @@
+MinGW_DLL\compile.bat "D:\sync\repositories\github\BasePractice\statecraft\simintech-check\09-pneumatics\PneumoAutomate"
+
+D:\SimInTech64\bin\CodeTemplates\MinGW_DLL>REM Setting Paths for the MinGW Compiler (GCC)
+
+D:\SimInTech64\bin\CodeTemplates\MinGW_DLL>del /q bin\*.*
+
+D:\SimInTech64\bin\CodeTemplates\MinGW_DLL>REM Set the module build architecture depending on the bitness of the bootloader
+
+D:\SimInTech64\bin\CodeTemplates\MinGW_DLL>IF "64" == "64" (
+set path=..\..\..\mingw64\bin\
+ gcc -shared -o bin\example_cpp.dll -m64 -s src\example.c src\example.def -Wl,--add-stdcall-alias -fpic -fpack-struct=1 -Wconversion
+)
+"gcc" �� �������� ���������� ��� �������
+��������, ����������� ���������� ��� �������� ������.
+
+D:\SimInTech64\bin\CodeTemplates\MinGW_DLL>IF "64" == "32" (
+set path=..\..\..\MinGW\bin\
+ gcc -shared -o bin\example_cpp.dll -s src\example.c src\example.def -Wl,--add-stdcall-alias -fpic -fpack-struct=1 -Wconversion
+)
+
+D:\SimInTech64\bin\CodeTemplates\MinGW_DLL>if 9009 == 9009 (
+
+ start ..\..\..\doc\compilerswarn.htm
+)
+Compiler not found please download and install compilers pack: https://sit-distr.storage.yandexcloud.net/mingwcompilers.exe
